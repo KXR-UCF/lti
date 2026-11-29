@@ -1,3 +1,6 @@
+# A TCP server on port 9600 of wanda that handles both COSMO and worker PIs
+# Sends ACK/ERR back to COSMO and calls hold() on disconnect
+
 import RPi.GPIO as GPIO
 import yaml
 import time

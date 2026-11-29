@@ -1,3 +1,9 @@
+# Reads text lines (1 Open, ENABLE FIRE, ABORT)
+# Reads from /dev/ttyACMO then sends over TCP to 192.168.1.30:9600
+# Awaits for ACK: or ERR: and retrys up to 5 times
+# Has a 13-entry state dict (switch 1-10, continuity, lauchkey, abort)
+# Sends a mirrrored message to the node backend 
+
 import socket
 import serial
 import time
