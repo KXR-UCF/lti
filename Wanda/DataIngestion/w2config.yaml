@@ -1,16 +1,16 @@
 ADC1:
   enabled: true
   differential: true
-  gain: "GAIN_64"
+  gain: "GAIN_1"
   data_rate: "3750SPS"
   RST_PIN: 24
   CS_PIN: 8        
   DRDY_PIN: 22
   channels:
     0: "lc1"
-    1: "tc3"
-    2: "tc4"
-    3: null
+    1: "lc2"
+    2: "lc3"
+    3: "lct"
 
 ADC2:
   enabled: true
@@ -28,15 +28,15 @@ ADC2:
 
 sensors:
   lc1:
-    zero: 1.3445
-    scale: 123991
+    zero: null
+    scale: null
   lc2:
-    zero: 8.8317
-    scale: 122197
+    zero: null
+    scale: null
   lc3:
-    zero: 10.581
-    scale: 123989
-  lc4:
+    zero: null
+    scale: null
+  lct:
     zero: 10.644
     scale: 120001
   tc1:
