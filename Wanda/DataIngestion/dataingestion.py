@@ -212,7 +212,7 @@ with DAQ(DAQ_CONFIG_FILENAME) as daq:
             loop_start = time.perf_counter()
             # save all sensor values
             adc_start = time.perf_counter()
-            columns = daq.get_all_sensor_values()
+            columns = daq.get_all_sensor_values(True) + daq.get_all_sensor_values(False)
 
             # sum net force
             if net_force_measured and all(lc in columns for lc in load_cells_for_net_force):

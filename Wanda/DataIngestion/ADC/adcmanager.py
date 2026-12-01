@@ -109,7 +109,7 @@ class DAQ:
     def get_sensor_dict(self) -> dict:
         return self.sensors
 
-    def get_all_sensor_values(self) -> dict:
+    def get_all_sensor_values(self, cal:bool=True) -> dict:
         """
         Fetches and applies calibration to all configured sensors.
         
@@ -129,7 +129,10 @@ class DAQ:
                 except TimeoutError as e:
                     print_log(f"{sensor.name}: {e}")
                     continue
-                sensor_values[sensor.name] = sensor.apply_calibration(voltage)
+                if cal:
+                    sensor_values[sensor.name] = sensor.apply_calibration(voltage)
+                else:
+                    sensor_values[sensor.name + "_raw"] = voltage
         return sensor_values
 
 
