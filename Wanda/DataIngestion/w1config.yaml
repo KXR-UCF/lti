@@ -45,14 +45,14 @@ sensors:
     zero: -283.77
     scale: 918.83
   pt4:
-    zero: -1087.785122
-    scale: 3236.943746
+    zero: -2482.499433
+    scale: 6057.837062
   pt5:
     zero: -283.77
     scale: 918.83
   pt6:
-    zero: -1087.785122
-    scale: 3236.943746
+    zero: -2482.499433
+    scale: 6057.837062
   pt7:
     zero: -283.77
     scale: 918.83
@@ -60,20 +60,20 @@ sensors:
     zero: -283.77
     scale: 918.83
   pt9:
-    zero: -748.9887104
-    scale: 2245.459841
+    zero: -905.782006
+    scale: 2248.972116
   continuity_raw:
     zero: 0
     scale: 1
   pt100:
-    zero: -158.0083063
-    scale: 573.228059
+    zero: -218.446582
+    scale: 541.8979669
   pt101:
-    zero: -158.0083063
-    scale: 573.228059
+    zero: -218.446582
+    scale: 541.8979669
   pt102:
-    zero: -158.0083063
-    scale: 573.228059
+    zero: -218.446582
+    scale: 541.8979669
   w1_2_5:
     zero: null
     scale: null
