@@ -35,36 +35,48 @@ sensors:
   lc1:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]
   lc2:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]
   lc3:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]
   lc4:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]
   pt1:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]
   pt2:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]
   pt3:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]
   pt4:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]
   pt5:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]
   pt6:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]
   pt7:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]
   pt8:
     zero: null
     scale: null
+    coeffs: [a0, a1, a2]

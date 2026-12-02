@@ -221,15 +221,17 @@ class Sensor:
             return
             # might raise some exception here
 
-        self.zero = self.daq.config["sensors"][sensor_name]["zero"]
-        if self.zero == None:
-            self.zero = 0
-            print_log(f"Warning no zero set for sensor <{self.name}> check config file")
-
-        self.scale = self.daq.config["sensors"][sensor_name]["scale"]
-        if self.scale == None:
-            self.scale = 1
-            print_log(f"Warning no scale set for sensor <{self.name}> check config file")
+        cfg = self.daq.config["sensors"][sensor_name]
+        coeffs = cfg.get("coeffs")
+        if coeffs is None:
+            zero = cfg.get("zero") or 0
+            scale = cfg.get("scale") or 1
+            coeffs = [zero, scale, 0]
+            print_log(f"Warning: no coeffs for <{self.name}>, using linear zero/scale")
+        if len(coeffs) != 3:
+            raise ValueError(f"<{self.name}> coeffs must have 3 values [a0, a1, a2]")
+        
+        self.a0, self.a1, self.a2 = coeffs
 
     def get_voltage(self) -> float:
         """Gets the voltages of a sensor
@@ -250,16 +252,24 @@ class Sensor:
         Returns:
             cal_value (float): the calibrated value from the sensor
         """
-        cal_value = voltage * self.scale + self.zero
+        cal_value = self.a0 + self.a1 * voltage + self.a2 * voltage**2
         return cal_value
     
-    def get_calibrated_value_linear(self):
-        """Gets the calibrated value using the zero and scale from the config file
+    def get_calibrated_value(self):
+        """Gets the calibrated value using the coefficients from the config file in second order polynomial form
 
         Returns:
             cal_value (float): the calibrated value from the sensor
         """
         return self.apply_calibration(self.get_voltage())
+    
+    # def get_calibrated_value_linear(self):
+    #    """Gets the calibrated value using the zero and scale from the config file
+
+    #    Returns:
+    #        cal_value (float): the calibrated value from the sensor
+    #    """
+    #    return self.apply_calibration(self.get_voltage())
 
     # def calibrate_tare(self, num_samples: int):
     #     """Calibrates the tare of the load cell from several samples
